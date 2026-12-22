@@ -24,7 +24,10 @@ img{max-width:100%}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--bone)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .photo{position:relative;background:linear-gradient(160deg,#3a3129,#211c18);border-radius:10px;overflow:hidden;display:grid;place-items:center}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:40% 45%;display:block}
+.pup .note{margin:2px 0 0;font-size:14px;line-height:1.45;opacity:.85}
 .photo .tag{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:var(--bone);font-size:13px;padding:4px 10px;border-radius:20px}
+.photo .tag.pick{top:12px;bottom:auto;background:#b5432f;color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -79,39 +82,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
    </div>
   </div>
   <div class="photo" data-slot="hero">
-   <svg class="dog" viewBox="0 0 600 600" role="img" aria-label="Illustrated portrait of a Cane Corso">
-    <defs>
-     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3b30"/><stop offset="1" stop-color="#231d19"/></linearGradient>
-     <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3836"/><stop offset="1" stop-color="#151413"/></linearGradient>
-    </defs>
-    <rect width="600" height="600" fill="url(#sky)"/>
-    <circle cx="420" cy="170" r="120" fill="#c8402c" opacity=".9"/>
-    <ellipse cx="300" cy="590" rx="300" ry="60" fill="#14110f"/>
-    <!-- chest & neck -->
-    <path d="M150 600 C150 470 190 400 250 360 L400 350 C460 400 490 480 500 600Z" fill="url(#fur)"/>
-    <path d="M250 600 C250 520 280 470 320 450 C350 480 360 540 360 600Z" fill="#2c2a28"/>
-    <!-- head -->
-    <path d="M210 250 C205 170 260 120 330 120 C395 120 440 160 445 220 C470 240 490 270 492 300 C494 335 470 360 430 368 C400 395 340 400 300 385 C255 372 220 330 210 250Z" fill="url(#fur)"/>
-    <!-- muzzle -->
-    <path d="M405 235 C445 230 490 255 495 300 C497 335 470 362 428 368 C400 370 385 340 388 300 C390 270 392 245 405 235Z" fill="#232120"/>
-    <!-- flews -->
-    <path d="M400 330 C420 365 455 372 482 345 C470 380 430 392 398 375Z" fill="#111"/>
-    <!-- nose -->
-    <ellipse cx="482" cy="282" rx="16" ry="13" fill="#0c0b0b"/>
-    <ellipse cx="486" cy="276" rx="5" ry="3" fill="#5a5653"/>
-    <!-- brow & eye -->
-    <path d="M330 205 C355 190 385 195 400 215 C380 210 355 210 330 222Z" fill="#111"/>
-    <ellipse cx="370" cy="226" rx="11" ry="8" fill="#6b4a22"/>
-    <circle cx="373" cy="225" r="4" fill="#0b0a09"/>
-    <circle cx="375" cy="223" r="1.6" fill="#e9e2d6"/>
-    <!-- cropped ear -->
-    <path d="M250 170 C255 120 280 95 300 92 C300 125 290 160 275 185Z" fill="#1b1a19"/>
-    <path d="M262 168 C268 132 284 112 294 108 C292 135 284 158 274 176Z" fill="#3b2e2a"/>
-    <!-- light edge -->
-    <path d="M330 120 C395 120 440 160 445 220" stroke="#6d6863" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <path d="M400 350 C460 400 490 480 500 600" stroke="#55514d" stroke-width="4" fill="none"/>
-   </svg>
-   <span class="tag">Revealing soon</span>
+   <img src="images/litter.jpg" alt="Newborn Cane Corso puppies from Tyson and Venom, three blue and one black, held in two hands" width="1200" height="1109" fetchpriority="high" style="object-position:50% 45%">
+   <span class="tag">Newborn days · Tyson × Venom</span>
   </div>
  </div>
 </header>
@@ -281,19 +253,19 @@ footer b{color:var(--bone)}
 const WHATSAPP = '923465689094';
 const ph = (label, light) => `<div class="photo"${light?' style="background:linear-gradient(160deg,#d9d0c3,#b9ae9f)"':''}><svg viewBox="0 0 100 80" width="42%" aria-hidden="true"><path d="M20 62C18 42 30 22 50 20c14-1 26 8 28 22 6 3 10 9 10 15 0 9-8 13-16 12-8 7-30 8-40 1-6-2-10-5-12-8z" fill="${light?'#8f8477':'#4a413a'}"/><path d="M30 26c0-10 5-16 10-17 0 8-2 15-5 20z" fill="${light?'#7c7166':'#3c342e'}"/></svg><span class="tag">${label}</span></div>`;
 const parents = [
- {name:'Tyson', role:'Sire · Male', origin:'Imported from Russia', reg:'Registered with the Kennel Club of Pakistan', col:'Blue (grey)'},
- {name:'Venom', role:'Dam · Female', origin:'Imported from Italy', reg:'Registered with the Kennel Club of Pakistan', col:'Black'}
+ {name:'Tyson', img:'images/tyson.jpg', pos:'40% 45%', alt:'Tyson, our blue Cane Corso sire, looking out from the balcony', role:'Sire · Male', origin:'Imported from Russia', reg:'Registered with the Kennel Club of Pakistan', col:'Blue (grey)'},
+ {name:'Venom', img:'images/venom.jpg', alt:'Venom, our black Cane Corso dam, sitting by the wall', role:'Dam · Female', origin:'Imported from Italy', reg:'Registered with the Kennel Club of Pakistan', col:'Black'}
 ];
-document.getElementById('parents').innerHTML = parents.map(p=>`<article class="parent">${ph(p.name+' · revealing soon',true)}<div class="body"><h3>${p.name}</h3><div class="role">${p.role}</div><dl><dt>Origin</dt><dd>${p.origin}</dd><dt>Papers</dt><dd>${p.reg}</dd><dt>Colour</dt><dd>${p.col}</dd><dt>Date of birth</dt><dd class="blank">to be added</dd><dt>Health tests</dt><dd class="blank">to be added</dd></dl></div></article>`).join('');
+document.getElementById('parents').innerHTML = parents.map(p=>`<article class="parent">${p.img?`<div class="photo"><img src="${p.img}" alt="${p.alt}" style="object-position:${p.pos||'50% 45%'}" loading="lazy" width="1200" height="900"></div>`:ph(p.name+' · revealing soon',true)}<div class="body"><h3>${p.name}</h3><div class="role">${p.role}</div><dl><dt>Origin</dt><dd>${p.origin}</dd><dt>Papers</dt><dd>${p.reg}</dd><dt>Colour</dt><dd>${p.col}</dd><dt>Date of birth</dt><dd class="blank">to be added</dd><dt>Health tests</dt><dd class="blank">to be added</dd></dl></div></article>`).join('');
 const pups = [
- {n:'Blue Female 1',s:'Female',c:'Blue'},{n:'Blue Female 2',s:'Female',c:'Blue'},{n:'Black Female',s:'Female',c:'Black'},
- {n:'Blue Male 1',s:'Male',c:'Blue'},{n:'Blue Male 2',s:'Male',c:'Blue'}
+ {n:'Denim',s:'Female',c:'Blue',img:'images/denim.jpg',alt:'Denim, a blue female Cane Corso puppy with grey eyes',note:'The best female we have ever seen. Blue coat, grey eyes and a chest mark like no other. Look closely: there is a silence before the thunder in her eyes. With Ronny she makes a rare matched blue pair.'},{n:'Blue Female 2',s:'Female',c:'Blue'},{n:'Blacky',s:'Female',c:'Black',img:'images/blacky.jpg',alt:'Blacky, the only black female Cane Corso puppy in the litter',note:'The only black in the litter, with one-of-a-kind bone structure. A rare colour and a rare frame: a pup like her does not come twice.'},
+ {n:'Ronny',s:'Male',c:'Blue',img:'images/ronny.jpg',alt:'Ronny, a blue Cane Corso puppy with blue eyes',pick:true,note:'Pick of the litter. Blue coat, striking blue eyes and the presence to match. Paired with Denim (blue, grey-eyed) the two make a rare matched pair.'},{n:'Blue Male 2',s:'Male',c:'Blue'}
 ].map(p=>({...p,st:'Available'}));
 const grid = document.getElementById('pups');
-const draw = f => { grid.innerHTML = pups.filter(p=>f==='all'||p.s===f).map(p=>`<article class="pup">${ph('Revealing soon')}<div class="body"><span class="status${p.st==='Reserved'?' res':p.st==='Sold'?' sold':''}">${p.st}</span><h3>${p.n}</h3><div class="meta">${p.c} ${p.s.toLowerCase()} · Tyson × Venom</div><a class="btn" href="#contact" data-pup="${p.n}">Ask about ${p.n}</a></div></article>`).join(''); };
+const draw = f => { grid.innerHTML = pups.filter(p=>f==='all'||p.s===f).map(p=>`<article class="pup">${p.img?`<div class="photo"><img src="${p.img}" alt="${p.alt}" loading="lazy" width="900" height="900">${p.pick?'<span class="tag pick">★ Pick of the litter</span>':''}</div>`:ph('Revealing soon')}<div class="body"><span class="status${p.st==='Reserved'?' res':p.st==='Sold'?' sold':''}">${p.st}</span><h3>${p.n}</h3><div class="meta">${p.c} ${p.s.toLowerCase()} · Tyson × Venom</div>${p.note?`<p class="note">${p.note}</p>`:''}<a class="btn" href="#contact" data-pup="${p.n}" data-sex="${p.s}">Ask about ${p.n}</a></div></article>`).join(''); };
 draw('all');
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f);}));
-grid.addEventListener('click',e=>{const a=e.target.closest('[data-pup]');if(!a)return;const s=a.dataset.pup.includes('Male')&&!a.dataset.pup.includes('Female')?'Male':'Female';document.getElementById('want').value=s;document.getElementById('note').value=`I'm interested in ${a.dataset.pup}. `;});
+grid.addEventListener('click',e=>{const a=e.target.closest('[data-pup]');if(!a)return;const s=a.dataset.sex||(a.dataset.pup.includes('Male')&&!a.dataset.pup.includes('Female')?'Male':'Female');document.getElementById('want').value=s;document.getElementById('note').value=`I'm interested in ${a.dataset.pup}. `;});
 const steps = [
  ['Enquire','Message us with your details. We\'ll talk about your home, experience and what you want in a dog.'],
  ['Reserve','A deposit holds your place in the pick order. You get a written receipt and the sales agreement.'],
