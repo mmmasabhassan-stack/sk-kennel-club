@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="SK Kennel Club - Cane Corso puppies from imported Russian and Italian bloodlines, Islamabad, Pakistan.">
 <title>SK Kennel Club</title>
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');var show=false;try{show=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('skkc-splash');if(show)sessionStorage.setItem('skkc-splash','1')}catch(e){show=false}if(show){setTimeout(function(){d.classList.add('ready')},2400)}else{d.classList.add('nosplash','ready')}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
 <style>
@@ -30,8 +33,118 @@ img{max-width:100%}
 .photo .tag.pick{top:12px;bottom:auto;background:#b5432f;color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<style>
+/* ---------- Motion, phase 1: splash, reveals, WhatsApp button ---------- */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#2a231d 0%,var(--bg) 62%);animation:splashOut .45s ease 1.9s forwards;cursor:pointer;overflow:hidden}
+.nosplash #splash{display:none}
+#splash.skip{animation:splashOut .25s ease forwards}
+#splash .in{display:grid;justify-items:center;gap:12px;text-align:center;padding:24px}
+#splash .crest{width:112px;height:112px;overflow:visible}
+#splash .shield{fill:rgba(200,64,44,0);stroke:var(--red);stroke-width:1.1;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:draw .85s ease .1s forwards,fillRed .35s ease .9s forwards}
+#splash .sk{opacity:0;animation:fadeIn .3s ease 1s forwards}
+#splash .name{font-weight:800;font-size:clamp(26px,6vw,36px);line-height:1.1;opacity:0;transform:translateY(8px);animation:rise .45s ease 1.05s forwards}
+#splash .bar{width:0;height:2px;background:var(--red);animation:grow .5s ease 1.15s forwards}
+#splash .sub{color:var(--mut);font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:0;animation:fadeIn .4s ease 1.25s forwards}
+#splash .paw{position:absolute;width:22px;height:22px;fill:var(--bone);opacity:0;animation:pawIn .8s ease forwards}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fillRed{to{fill:rgba(200,64,44,1)}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes grow{to{width:96px}}
+@keyframes pawIn{0%{opacity:0;transform:rotate(var(--r)) scale(.6)}30%{opacity:.55;transform:rotate(var(--r)) scale(1)}100%{opacity:0;transform:rotate(var(--r)) scale(1)}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@keyframes sheen{0%,60%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+@keyframes ring{0%{opacity:.7;transform:scale(.8)}100%{opacity:0;transform:scale(2.4)}}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes lbIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes wag{0%,84%,100%{transform:rotate(0)}86%{transform:rotate(-9deg)}88%{transform:rotate(8deg)}90%{transform:rotate(-6deg)}92%{transform:rotate(4deg)}94%{transform:rotate(-2deg)}}
+
+.hero{position:relative}
+.cue{position:absolute;left:50%;bottom:14px;width:40px;height:40px;margin-left:-20px;display:grid;place-items:center;color:var(--mut)}
+.cue svg{width:22px;height:22px;fill:currentColor}
+.cue{transition:opacity .3s ease}.cue.gone{opacity:0;pointer-events:none}
+@media(max-width:820px){.cue{display:none}}
+
+.route{margin:26px 0 4px;max-width:560px}
+.route svg{width:100%;height:auto;display:block;overflow:visible}
+.route text{font:600 12.5px Archivo,sans-serif;fill:#1b1815}
+.route .hm2{font-size:11px;font-weight:500;fill:#6d6358}
+.route .trail{fill:none;stroke:var(--red);stroke-opacity:.9;stroke-width:2.6;stroke-dasharray:.1 7;stroke-linecap:round}
+.route .go{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0;opacity:0}
+.route .pt{fill:var(--red)}
+.route .ring{fill:none;stroke:var(--red);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+
+.status.av{position:relative;overflow:hidden}
+.pup.dim{opacity:.85}.pup.dim .photo img{filter:grayscale(.45) brightness(.85)}
+.pup .photo img,.parent .photo img{cursor:zoom-in}
+
+#lb{padding:0;border:0;background:transparent;max-width:min(92vw,560px);max-height:94vh;overflow:visible}
+#lb::backdrop{background:rgba(10,8,6,.84)}
+#lb img{display:block;width:100%;height:auto;max-height:84vh;object-fit:contain;border-radius:10px}
+#lb .cap{color:var(--bone);font-size:14px;margin:10px 2px 0;max-width:none}
+#lb .x{position:absolute;top:-14px;right:-10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--red);color:#fff;font:700 22px/1 Archivo,sans-serif;cursor:pointer}
+
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:8px;height:54px;padding:0 18px 0 14px;border-radius:30px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.35);transform-origin:70% 100%}
+.fab svg{width:26px;height:26px;flex:none}
+.fab:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+@media(max-width:600px){.fab{width:56px;height:56px;padding:0;justify-content:center}.fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+html.js .fab{opacity:0;pointer-events:none;transition:opacity .35s ease}
+html.js .fab.show{opacity:1;pointer-events:auto}
+
+@media (prefers-reduced-motion:no-preference){
+ html.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+ html.js .rv-l{transform:translateX(-28px)}
+ html.js .rv-r{transform:translateX(28px)}
+ html.js .rv.in{opacity:1;transform:none}
+
+ html.js .hero h1 .w{display:inline-block;opacity:0;transform:translateY(.35em)}
+ html.ready .hero h1 .w{animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*55ms)}
+ html.js .hero .lead,html.js .hero .cta,html.js .hero .facts,html.js .hero .photo{opacity:0;transform:translateY(12px)}
+ html.ready .hero .photo{animation:rise .7s ease .15s forwards}
+ html.ready .hero .lead{animation:rise .55s ease .35s forwards}
+ html.ready .hero .cta{animation:rise .55s ease .5s forwards}
+ html.ready .hero .facts{animation:rise .55s ease .65s forwards}
+ html.ready .hero .photo img{animation:kb 20s ease-out .2s forwards}
+ html.ready .cue{animation:bob 1.8s ease-in-out infinite}
+
+ html.js .route .trail{stroke-opacity:0;transition:stroke-opacity .6s ease 2s}
+ html.js .route.in .trail{stroke-opacity:.9}
+ html.js .route .go{opacity:1;stroke-dashoffset:100;transition:stroke-dashoffset 1.6s cubic-bezier(.5,.1,.3,1) .2s,opacity .6s ease 2.1s}
+ html.js .route .go.g2{transition-delay:.45s,2.1s}
+ html.js .route.in .go{stroke-dashoffset:0;opacity:0}
+ html.js .route.in .ring{animation:ring 2.4s ease-out 1.9s infinite}
+
+ .status.av::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-130%);animation:sheen 4.5s ease-in-out 1s infinite}
+
+ html.js .steps .step{border-top-color:#cfc6b8;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),border-color .5s ease;transition-delay:var(--d,0s)}
+ html.js .steps .step.in{border-top-color:var(--red)}
+ html.js .steps .step b{opacity:0;transform:scale(.5);transition:opacity .35s ease,transform .5s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--d,0s) + .2s)}
+ html.js .steps .step.in b{opacity:1;transform:none}
+
+ html.js .checks .tk-c{transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--d,0s) + .1s)}
+ html.js .checks li.in .tk-c{transform:none}
+ html.js .checks .tk-p{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s ease;transition-delay:calc(var(--d,0s) + .4s)}
+ html.js .checks li.in .tk-p{stroke-dashoffset:0}
+
+ html.js .faq details[open] p{animation:faqIn .35s ease}
+ #lb[open]{animation:lbIn .25s ease}
+ html.js .fab.show{animation:wag 8s ease-in-out 3s infinite}
+}
+</style>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+ <svg class="paw" viewBox="0 0 24 24" style="left:12%;top:88%;--r:42deg;animation-delay:0.0s"><path d="M12 21.6c-3 0-5.4-1.7-5.4-3.9 0-2.6 2.6-5.2 5.4-5.2s5.4 2.6 5.4 5.2c0 2.2-2.4 3.9-5.4 3.9z"/><ellipse cx="5.2" cy="10.4" rx="2.1" ry="2.6"/><ellipse cx="9.3" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="14.7" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="18.8" cy="10.4" rx="2.1" ry="2.6"/></svg><svg class="paw" viewBox="0 0 24 24" style="left:19.5%;top:82%;--r:42deg;animation-delay:0.15s"><path d="M12 21.6c-3 0-5.4-1.7-5.4-3.9 0-2.6 2.6-5.2 5.4-5.2s5.4 2.6 5.4 5.2c0 2.2-2.4 3.9-5.4 3.9z"/><ellipse cx="5.2" cy="10.4" rx="2.1" ry="2.6"/><ellipse cx="9.3" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="14.7" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="18.8" cy="10.4" rx="2.1" ry="2.6"/></svg><svg class="paw" viewBox="0 0 24 24" style="left:23%;top:72.5%;--r:42deg;animation-delay:0.3s"><path d="M12 21.6c-3 0-5.4-1.7-5.4-3.9 0-2.6 2.6-5.2 5.4-5.2s5.4 2.6 5.4 5.2c0 2.2-2.4 3.9-5.4 3.9z"/><ellipse cx="5.2" cy="10.4" rx="2.1" ry="2.6"/><ellipse cx="9.3" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="14.7" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="18.8" cy="10.4" rx="2.1" ry="2.6"/></svg><svg class="paw" viewBox="0 0 24 24" style="left:30.5%;top:66.5%;--r:42deg;animation-delay:0.45s"><path d="M12 21.6c-3 0-5.4-1.7-5.4-3.9 0-2.6 2.6-5.2 5.4-5.2s5.4 2.6 5.4 5.2c0 2.2-2.4 3.9-5.4 3.9z"/><ellipse cx="5.2" cy="10.4" rx="2.1" ry="2.6"/><ellipse cx="9.3" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="14.7" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="18.8" cy="10.4" rx="2.1" ry="2.6"/></svg><svg class="paw" viewBox="0 0 24 24" style="left:34%;top:57%;--r:42deg;animation-delay:0.6s"><path d="M12 21.6c-3 0-5.4-1.7-5.4-3.9 0-2.6 2.6-5.2 5.4-5.2s5.4 2.6 5.4 5.2c0 2.2-2.4 3.9-5.4 3.9z"/><ellipse cx="5.2" cy="10.4" rx="2.1" ry="2.6"/><ellipse cx="9.3" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="14.7" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="18.8" cy="10.4" rx="2.1" ry="2.6"/></svg>
+ <div class="in">
+  <svg class="crest" viewBox="0 0 40 40"><path class="shield" pathLength="100" d="M20 2 36 8v12c0 10-7 16-16 18C11 36 4 30 4 20V8z"/><text class="sk" x="20" y="26" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">SK</text></svg>
+  <div class="name">SK Kennel Club</div>
+  <div class="bar"></div>
+  <div class="sub">Cane Corso · Islamabad</div>
+ </div>
+</div>
 
 <style>
 nav{position:sticky;top:0;z-index:9;background:rgba(27,24,21,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
@@ -46,7 +159,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 <nav>
  <div class="wrap">
   <a class="logo" href="#top" aria-label="SK Kennel Club home">
-   <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 8v12c0 10-7 16-16 18C11 36 4 30 4 20V8z" fill="#c8402c"/><text x="20" y="26" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="14" fill="#fff">SK</text></svg>
+   <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 8v12c0 10-7 16-16 18C11 36 4 30 4 20V8z" fill="#c8402c"/><text x="20" y="26" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">SK</text></svg>
    SK Kennel Club
   </a>
   <div class="links">
@@ -86,6 +199,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
    <span class="tag">Newborn days · Tyson × Venom</span>
   </div>
  </div>
+  <a class="cue" href="#bloodline" aria-label="Scroll to the parents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.6c-3 0-5.4-1.7-5.4-3.9 0-2.6 2.6-5.2 5.4-5.2s5.4 2.6 5.4 5.2c0 2.2-2.4 3.9-5.4 3.9z"/><ellipse cx="5.2" cy="10.4" rx="2.1" ry="2.6"/><ellipse cx="9.3" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="14.7" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="18.8" cy="10.4" rx="2.1" ry="2.6"/></svg></a>
 </header>
 
 <style>
@@ -108,6 +222,20 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
  <div class="wrap">
   <h2>Two imported lines, one litter</h2>
   <p class="lead">Our sire was imported from Russia and our dam from Italy, the breed's home country. Combining the two lines gives our puppies a wide, healthy gene pool and the classic Corso type.</p>
+  <figure class="route rv" role="img" aria-label="Tyson came from Russia and Venom from Italy, to SK Kennel Club in Islamabad">
+   <svg viewBox="0 0 400 124" aria-hidden="true">
+    <path class="trail" d="M40 34C160 14 262 26 348 61"/>
+    <path class="trail" d="M40 88C160 108 262 98 348 61"/>
+    <path class="go" pathLength="100" d="M40 34C160 14 262 26 348 61"/>
+    <path class="go g2" pathLength="100" d="M40 88C160 108 262 98 348 61"/>
+    <circle class="pt" cx="40" cy="34" r="5"/><circle class="pt" cx="40" cy="88" r="5"/>
+    <circle class="ring" cx="348" cy="61" r="8"/><circle class="pt" cx="348" cy="61" r="7"/>
+    <text x="34" y="20">Tyson · Russia</text>
+    <text x="34" y="114">Venom · Italy</text>
+    <text x="348" y="88" text-anchor="middle">Islamabad</text>
+    <text class="hm2" x="348" y="102" text-anchor="middle">SK Kennel Club</text>
+   </svg>
+  </figure>
   <div class="parents" id="parents"></div>
  </div>
 </section>
@@ -230,6 +358,7 @@ textarea{min-height:110px;resize:vertical}
     <label>Interested in<select id="want" name="want"><option>Any puppy</option><option>Female</option><option>Male</option></select></label>
     <label>Have you owned a large breed?<select id="exp" name="exp"><option>Yes</option><option>No, first big dog</option></select></label>
    </div>
+   <label>How did you hear about us?<select id="src" name="src"><option value="">Choose one</option><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>YouTube</option><option>WhatsApp group or status</option><option>Friend or family</option><option>Google</option><option>OLX</option><option>Other</option></select></label>
    <label>Anything else?<textarea id="note" name="note" placeholder="Family, garden, other pets, timing…"></textarea></label>
    <button class="btn" type="submit">Send on WhatsApp</button>
    <p id="msg" role="status"></p>
@@ -249,6 +378,9 @@ footer b{color:var(--bone)}
  </div>
 </footer>
 
+<dialog id="lb" aria-label="Photo"><img alt=""><p class="cap"></p><button class="x" type="button" aria-label="Close photo">×</button></dialog>
+<a class="fab" id="fab" href="https://wa.me/923465689094?text=Assalam%20o%20Alaikum%2C%20SK%20Kennel%20Club.%20I%27d%20like%20to%20know%20about%20your%20Cane%20Corso%20puppies." target="_blank" rel="noopener" aria-label="Chat with SK Kennel Club on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4h15A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5H11l-5.2 4.1V18H4.5A2.5 2.5 0 0 1 2 15.5v-9A2.5 2.5 0 0 1 4.5 4z" fill="#fff"/><g fill="#c8402c"><ellipse cx="12" cy="13.2" rx="2.6" ry="2.1"/><circle cx="8.6" cy="10.3" r="1.15"/><circle cx="10.8" cy="8.5" r="1.2"/><circle cx="13.2" cy="8.5" r="1.2"/><circle cx="15.4" cy="10.3" r="1.15"/></g></svg><span>WhatsApp</span></a>
+
 <script>
 {
 const WHATSAPP = '923465689094';
@@ -257,13 +389,13 @@ const parents = [
  {name:'Tyson', img:'images/tyson.jpg', pos:'40% 45%', alt:'Tyson, our blue Cane Corso sire, looking out from the balcony', role:'Sire · Male', origin:'Imported from Russia', reg:'Registered with the Kennel Club of Pakistan', col:'Blue (grey)'},
  {name:'Venom', img:'images/venom.jpg', alt:'Venom, our black Cane Corso dam, sitting by the wall', role:'Dam · Female', origin:'Imported from Italy', reg:'Registered with the Kennel Club of Pakistan', col:'Black'}
 ];
-document.getElementById('parents').innerHTML = parents.map(p=>`<article class="parent">${p.img?`<div class="photo"><img src="${p.img}" alt="${p.alt}" style="object-position:${p.pos||'50% 45%'}" loading="lazy" width="900" height="1200"></div>`:ph(p.name+' · revealing soon',true)}<div class="body"><h3>${p.name}</h3><div class="role">${p.role}</div><dl><dt>Origin</dt><dd>${p.origin}</dd><dt>Papers</dt><dd>${p.reg}</dd><dt>Colour</dt><dd>${p.col}</dd><dt>Date of birth</dt><dd class="blank">to be added</dd><dt>Health tests</dt><dd class="blank">to be added</dd></dl></div></article>`).join('');
+document.getElementById('parents').innerHTML = parents.map((p,i)=>`<article class="parent rv ${i%2?'rv-r':'rv-l'}">${p.img?`<div class="photo"><img src="${p.img}" alt="${p.alt}" style="object-position:${p.pos||'50% 45%'}" loading="lazy" width="900" height="1200"></div>`:ph(p.name+' · revealing soon',true)}<div class="body"><h3>${p.name}</h3><div class="role">${p.role}</div><dl><dt>Origin</dt><dd>${p.origin}</dd><dt>Papers</dt><dd>${p.reg}</dd><dt>Colour</dt><dd>${p.col}</dd><dt>Date of birth</dt><dd class="blank">to be added</dd><dt>Health tests</dt><dd class="blank">to be added</dd></dl></div></article>`).join('');
 const pups = [
  {n:'Denim',s:'Female',c:'Blue',img:'images/denim.jpg',alt:'Denim, a blue female Cane Corso puppy with grey eyes',note:'The best female we have ever seen. Blue coat, grey eyes and a chest mark like no other. Look closely: there is a silence before the thunder in her eyes. With Ronny she makes a rare matched blue pair.'},{n:'Nova',s:'Female',c:'Blue',img:'images/nova.jpg',alt:'Nova, a blue female Cane Corso puppy with soft blue eyes',note:'Smallest at birth, quickest of the litter now. We gave her extra care from day one and she has grown into the most active, alert pup we have. Bright, full of spirit, with the sweetest eyes.'},{n:'Blacky',s:'Female',c:'Black',img:'images/blacky.jpg',alt:'Blacky, the only black female Cane Corso puppy in the litter',note:'The only black in the litter, with one-of-a-kind bone structure. A rare colour and a rare frame: a pup like her does not come twice.'},
  {n:'Ronny',s:'Male',c:'Blue',img:'images/ronny.jpg',alt:'Ronny, a blue Cane Corso puppy with blue eyes',pick:true,note:'Pick of the litter. Blue coat, striking blue eyes and the presence to match. Paired with Denim (blue, grey-eyed) the two make a rare matched pair.'},{n:'Devil',s:'Male',c:'Blue',img:'images/devil.jpg',alt:'Devil, a dark blue male Cane Corso puppy with a broad, chunky face',note:'The darkest coat and the chunkiest build in the litter. A born nawab: he sleeps belly-up, on top of his siblings, or on the MacBook.'}
 ].map(p=>({...p,st:'Available'}));
 const grid = document.getElementById('pups');
-const draw = f => { grid.innerHTML = pups.filter(p=>f==='all'||p.s===f).map(p=>`<article class="pup">${p.img?`<div class="photo"><img src="${p.img}" alt="${p.alt}" loading="lazy" width="900" height="1200">${p.pick?'<span class="tag pick">★ Pick of the litter</span>':''}</div>`:ph('Revealing soon')}<div class="body"><span class="status${p.st==='Reserved'?' res':p.st==='Sold'?' sold':''}">${p.st}</span><h3>${p.n}</h3><div class="meta">${p.c} ${p.s.toLowerCase()} · Tyson × Venom</div>${p.note?`<p class="note">${p.note}</p>`:''}<a class="btn" href="#contact" data-pup="${p.n}" data-sex="${p.s}">Ask about ${p.n}</a></div></article>`).join(''); };
+const draw = f => { grid.innerHTML = pups.filter(p=>f==='all'||p.s===f).map((p,i)=>`<article class="pup rv${p.st!=='Available'?' dim':''}" style="--d:${i*90}ms">${p.img?`<div class="photo"><img src="${p.img}" alt="${p.alt}" loading="lazy" width="900" height="1200">${p.pick?'<span class="tag pick">★ Pick of the litter</span>':''}</div>`:ph('Revealing soon')}<div class="body"><span class="status${p.st==='Reserved'?' res':p.st==='Sold'?' sold':' av'}">${p.st}</span><h3>${p.n}</h3><div class="meta">${p.c} ${p.s.toLowerCase()} · Tyson × Venom</div>${p.note?`<p class="note">${p.note}</p>`:''}<a class="btn" href="#contact" data-pup="${p.n}" data-sex="${p.s}">Ask about ${p.n}</a></div></article>`).join(''); };
 draw('all');
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f);}));
 grid.addEventListener('click',e=>{const a=e.target.closest('[data-pup]');if(!a)return;const s=a.dataset.sex||(a.dataset.pup.includes('Male')&&!a.dataset.pup.includes('Female')?'Male':'Female');document.getElementById('want').value=s;document.getElementById('note').value=`I'm interested in ${a.dataset.pup}. `;});
@@ -273,8 +405,8 @@ const steps = [
  ['Visit & pick','Meet the puppies and both parents in Islamabad, by appointment. Video calls for out-of-city buyers.'],
  ['Take home','Pick up at 8 weeks or later with vaccination card, vet check, papers and a starter guide.']
 ];
-document.getElementById('steps').innerHTML = steps.map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
-const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#c8402c"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+document.getElementById('steps').innerHTML = steps.map((s,i)=>`<div class="step rv" style="--d:${i*140}ms"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="tk-c" cx="12" cy="12" r="11" fill="#c8402c"/><path class="tk-p" pathLength="1" d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const checks = [
  ['Vet health check','Every puppy is examined by a vet before going home.'],
  ['Vaccination and deworming card','Age-appropriate shots and deworming, recorded on a card for your vet.'],
@@ -283,7 +415,7 @@ const checks = [
  ['Written sales agreement','Health guarantee, return terms and what happens if you can\'t keep the dog.'],
  ['Lifetime support','Questions on feeding, training or health? Message us any time.']
 ];
-document.getElementById('checks').innerHTML = checks.map(c=>`<li>${tick}<div><b>${c[0]}</b><span>${c[1]}</span></div></li>`).join('');
+document.getElementById('checks').innerHTML = checks.map((c,i)=>`<li class="rv" style="--d:${i*90}ms">${tick}<div><b>${c[0]}</b><span>${c[1]}</span></div></li>`).join('');
 const faqs = [
  ['Is a Cane Corso right for my family?','They are loyal, calm at home and very protective. They also weigh 40–50 kg as adults and need an experienced, consistent owner, early socialisation and daily exercise. We\'ll talk honestly about whether the breed suits you.'],
  ['When can the puppies go home?','Not before 8 weeks of age, once they have had their first vaccinations and a vet check.'],
@@ -292,18 +424,72 @@ const faqs = [
  ['What should I feed?','We send each puppy home with a few days of its current food and a written feeding schedule, so the change is gradual.'],
  ['Can I visit before buying?','Yes, by appointment. Visits are limited to protect young puppies from infection.']
 ];
-document.getElementById('faqs').innerHTML = faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+document.getElementById('faqs').innerHTML = faqs.map((f,i)=>`<details class="rv" style="--d:${i*60}ms"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 document.getElementById('yr').textContent = new Date().getFullYear();
 document.getElementById('enq').addEventListener('submit',e=>{
  e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
  const msg=document.getElementById('msg');
  if(!v('name')){msg.textContent='Please add your name.';document.getElementById('name').focus();return;}
- const text=`Assalam o Alaikum, SK Kennel Club.\nName: ${v('name')}\nCity: ${v('city')||'-'}\nInterested in: ${v('want')}\nLarge-breed experience: ${v('exp')}\n${v('note')}`;
+ const text=`Assalam o Alaikum, SK Kennel Club.\nName: ${v('name')}\nCity: ${v('city')||'-'}\nInterested in: ${v('want')}\nLarge-breed experience: ${v('exp')}\nHeard about us: ${v('src')||'-'}\n${v('note')}`;
  if(!WHATSAPP){msg.textContent='WhatsApp number not added yet. Your message is ready once it is.';return;}
  const a=document.createElement('a');a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
  msg.textContent='Opening WhatsApp…';
 });
+}
+</script>
+<script>
+{
+const root = document.documentElement;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const whenReady = fn => { if (root.classList.contains('ready')) return fn(); const mo = new MutationObserver(() => { if (root.classList.contains('ready')) { mo.disconnect(); fn(); } }); mo.observe(root, {attributes: true, attributeFilter: ['class']}); };
+
+// Splash: plays once per visit; a tap or key skips it
+const sp = document.getElementById('splash');
+if (sp) {
+ if (root.classList.contains('nosplash')) sp.remove();
+ else {
+  const done = () => { if (!sp.isConnected) return; sp.remove(); root.classList.add('ready'); };
+  sp.addEventListener('animationend', e => { if (e.target === sp && e.animationName === 'splashOut') done(); });
+  const skip = () => { sp.classList.add('skip'); setTimeout(done, 300); };
+  sp.addEventListener('pointerdown', skip, {once: true});
+  addEventListener('keydown', skip, {once: true});
+  setTimeout(done, 2700);
+ }
+}
+
+// Hero headline: the words rise one by one
+const h1 = document.querySelector('.hero h1');
+if (h1 && !calm) { const words = h1.textContent.trim().split(/\s+/); h1.textContent = ''; words.forEach((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i); s.textContent = w; h1.append(s, ' '); }); }
+
+// Scroll cue fades once the page moves
+const cue = document.querySelector('.cue');
+if (cue) addEventListener('scroll', () => cue.classList.toggle('gone', scrollY > 60), {passive: true});
+
+// Hero numbers count up
+const countUp = () => document.querySelectorAll('.hero .facts b').forEach(b => { const t = b.textContent.trim(); if (!/^\d+$/.test(t)) return; const n = +t, t0 = performance.now(), dur = 800; const tick = now => { const k = Math.min(1, (now - t0) / dur); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; b.textContent = '0'; requestAnimationFrame(tick); });
+
+// Scroll reveals
+[['#bloodline h2, #bloodline .lead, #puppies .top > div, #process h2, #process .lead, #faq h2, #puppies > .wrap > .note', ''], ['#puppies .filters', ''], ['#health .hgrid > div:first-child, #contact .info', 'rv-l'], ['#contact form', 'rv-r']].forEach(([q, side]) => document.querySelectorAll(q).forEach(el => { el.classList.add('rv'); if (side) el.classList.add(side); }));
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px', threshold: .15}) : null;
+const watch = scope => scope.querySelectorAll('.rv:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+watch(document);
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => watch(document.getElementById('pups'))));
+
+// Tap a photo to see it big
+const lb = document.getElementById('lb');
+if (lb && lb.showModal) {
+ const img = lb.querySelector('img'), cap = lb.querySelector('.cap');
+ document.addEventListener('click', e => { const im = e.target.closest('.pup .photo img, .parent .photo img'); if (!im) return; img.src = im.currentSrc || im.src; img.alt = im.alt; cap.textContent = im.alt; lb.showModal(); });
+ lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.x')) lb.close(); });
+}
+
+// WhatsApp button: shows after the splash, hides while the enquiry form is on screen
+const fab = document.getElementById('fab'), contact = document.getElementById('contact');
+let ready = false, atContact = false;
+const sync = () => fab && fab.classList.toggle('show', ready && !atContact);
+if (fab && contact && 'IntersectionObserver' in window) new IntersectionObserver(es => { atContact = es[0].isIntersecting; sync(); }, {threshold: .2}).observe(contact);
+whenReady(() => { ready = true; sync(); if (!calm) setTimeout(countUp, 700); });
 }
 </script>
 </body>

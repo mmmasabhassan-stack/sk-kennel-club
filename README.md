@@ -20,4 +20,9 @@ Every dog photo on the site gets the same treatment:
 - **Subject centred** in the frame (face and eyes in the middle, paws kept where possible).
 - **Light background blur only** (gentle portrait look, background still recognisable — not heavy).
 - Stickers, captions and Snapchat bars removed or cropped out.
-- Parents: 4:3 (1200×900). Puppies: square (900×900). Saved in `images/` as progressive JPG, ~100–150 KB.
+- Parents and puppies: vertical 3:4 (900×1200). Litter photo: 1200×1109. Saved in `images/` as progressive JPG, ~100–150 KB.
+
+## Motion
+- Splash screen once per visit (tap to skip), scroll animations, and a floating WhatsApp button. All inline CSS and JavaScript, no libraries.
+- Phones with "Reduce motion" turned on get no splash and no animations.
+- The enquiry form asks "How did you hear about us?" and adds the answer to the WhatsApp message.
