@@ -205,6 +205,70 @@ footer .wrap{align-items:center}
  .m-foot .zz:nth-of-type(2){animation-delay:1s}
  .m-foot .zz:nth-of-type(3){animation-delay:2s}
 }
+
+/* Phase 3: feedback tab and box, "How did you hear about us?" card, puppy reels */
+/* Cards that slide in from the right stuck out past the screen edge, so phones could scroll sideways */
+.band{overflow-x:clip}
+@supports not (overflow-x:clip){.band{overflow-x:hidden}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fbtab{position:fixed;right:0;top:50%;z-index:18;display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateY(-50%);padding:13px 7px 11px;border:1px solid rgba(239,232,220,.4);border-right:0;border-radius:8px 0 0 8px;background:#2a2520;color:var(--bone);font:700 13px Archivo,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.fbtab.show{opacity:1;pointer-events:auto}
+.fbtab[hidden]{display:none}
+.fbtab span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.fbtab svg{width:15px;height:15px;fill:var(--red)}
+.fbtab:hover{background:#3a332c}
+.fbtab:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:600px){.fbtab{padding:11px 5px 9px;font-size:12px}}
+#fb{padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg2);color:var(--ink);width:min(380px,calc(100vw - 24px));max-width:none;margin:auto 20px auto auto;overflow:visible}
+#fb::backdrop{background:rgba(10,8,6,.6)}
+#fb .in{max-height:calc(100vh - 90px);overflow:auto;padding:26px 22px 18px}
+#fb h3{font-size:22px;margin:0 34px 4px 0}
+#fb .sub{color:var(--mut);font-size:14px;margin:0 0 16px;max-width:none}
+#fb form{display:grid;gap:14px}
+#fb .x,#rl .x,.srcq .x{position:absolute;border:0;cursor:pointer;font:700 22px/1 Archivo,sans-serif}
+#fb .x{top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:transparent;color:var(--mut)}
+#fb .x:hover{color:var(--bone)}
+.paws{border:0;padding:0;margin:0;min-width:0}
+.paws legend{font-weight:500;font-size:15px;padding:0;margin-bottom:6px}
+.paws .pw{display:flex;gap:4px}
+.paws input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;margin:0}
+.paws label{display:block;cursor:pointer;padding:5px;border-radius:8px}
+.paws svg{display:block;width:34px;height:34px;fill:none;stroke:var(--mut);stroke-width:1.3}
+.paws label.on svg{fill:var(--red);stroke:var(--red)}
+.paws input:focus-visible+label{outline:3px solid var(--red)}
+#fb .fbmsg{min-height:1.4em;font-size:15px;color:var(--bone);margin:0}
+.m-fb{position:absolute;top:-31px;left:26px;width:60px;pointer-events:none}
+@media(max-width:600px){#fb{margin:auto 0 0;width:100%;border-radius:16px 16px 0 0;border-bottom:0}#fb .in{max-height:calc(100vh - 70px)}}
+.srcq{position:fixed;left:12px;bottom:12px;z-index:19;width:min(340px,calc(100vw - 100px));background:var(--bone);color:#1b1815;border-radius:14px;padding:14px 14px 13px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.srcq[hidden]{display:none}
+.srcq p{margin:2px 30px 11px 46px;font-size:15px;line-height:1.35;color:#1b1815;max-width:none}
+.srcq .m-q{position:absolute;left:9px;top:9px;width:40px}
+.srcq .chips{display:flex;flex-wrap:wrap;gap:6px}
+.srcq .chips button{min-height:38px;padding:0 12px;border:1px solid #cdbfab;border-radius:20px;background:#fff9f0;color:#1b1815;font:600 14px Archivo,sans-serif;cursor:pointer}
+.srcq .chips button:hover{border-color:var(--red);color:var(--red)}
+.srcq .chips button:focus-visible,.srcq .x:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.srcq .x{top:4px;right:4px;width:38px;height:38px;background:transparent;color:#5b5248;font-size:20px}
+@media(max-width:480px){.srcq{padding:12px 12px 11px}.srcq p{font-size:14.5px}.srcq .chips{gap:5px}.srcq .chips button{min-height:36px;padding:0 10px;font-size:13.5px}}
+.play{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:5px;min-height:34px;padding:0 12px 0 9px;border:0;border-radius:20px;background:rgba(0,0,0,.62);color:#fff;font:700 13px Archivo,sans-serif;cursor:pointer}
+.play svg{width:15px;height:15px;fill:#fff}
+.play:hover{background:var(--red)}
+.play:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
+#rl{padding:0;border:0;background:transparent;max-width:none;max-height:none;overflow:visible}
+#rl::backdrop{background:rgba(10,8,6,.88)}
+#rl video{display:block;height:min(84vh,calc(92vw * 16 / 9));aspect-ratio:9/16;width:auto;max-width:92vw;border-radius:12px;background:#000}
+#rl .cap{color:var(--bone);font-size:14px;margin:10px 2px 0;max-width:none}
+#rl .x{top:-14px;right:-10px;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff}
+@keyframes curious{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}55%{transform:rotate(9deg)}80%{transform:rotate(-4deg)}}
+@keyframes fbIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fbUp{from{transform:translateY(70px);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+ #fb[open]{animation:fbIn .35s cubic-bezier(.2,.8,.2,1)}
+ #fb[open] .m-fb svg{transform-origin:50% 90%;animation:curious 1.6s ease .35s 2}
+ .m-fb.go{animation:hop 1.1s ease 2}
+ .srcq{transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .3s ease}
+ .srcq.off{transform:translateY(130%);opacity:0}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:600px){#fb[open]{animation-name:fbUp}}
 </style>
 </head>
 <body>
@@ -452,12 +516,29 @@ footer b{color:var(--bone)}
 </footer>
 
 <dialog id="lb" aria-label="Photo"><img alt=""><p class="cap"></p><button class="x" type="button" aria-label="Close photo">×</button></dialog>
+<button class="fbtab" id="fbtab" type="button" aria-haspopup="dialog" hidden><span>Feedback</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.6c-3 0-5.4-1.7-5.4-3.9 0-2.6 2.6-5.2 5.4-5.2s5.4 2.6 5.4 5.2c0 2.2-2.4 3.9-5.4 3.9z"/><ellipse cx="5.2" cy="10.4" rx="2.1" ry="2.6"/><ellipse cx="9.3" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="14.7" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="18.8" cy="10.4" rx="2.1" ry="2.6"/></svg></button>
+<dialog id="fb" aria-labelledby="fb-h"><div class="mascot m-fb" aria-hidden="true"></div><div class="in">
+ <button class="x" type="button" aria-label="Close feedback">×</button>
+ <h3 id="fb-h">How are we doing?</h3>
+ <p class="sub">Tell us what you think of the site or of your visit. We read every message.</p>
+ <form id="fbf" novalidate>
+  <fieldset class="paws"><legend>Your rating</legend><div class="pw"></div></fieldset>
+  <label>What could be better?<textarea name="t" maxlength="500" placeholder="Anything we should change or add…"></textarea></label>
+  <label>Your name (optional)<input name="n" maxlength="60" autocomplete="name"></label>
+  <button class="btn" type="submit">Send on WhatsApp</button>
+  <p class="fbmsg" role="status"></p>
+ </form>
+</div></dialog>
+<div class="srcq off" id="srcq" role="region" aria-label="Quick question" hidden><div class="mascot m-q" aria-hidden="true"></div><button class="x" type="button" aria-label="No thanks">×</button><p><b>Quick question:</b> how did you hear about us?</p><div class="chips"></div></div>
+<dialog id="rl" aria-label="Puppy reel"><video playsinline controls loop preload="none"></video><p class="cap"></p><button class="x" type="button" aria-label="Close reel">×</button></dialog>
 <div class="peek" id="peek" hidden><div class="mascot m-peek"></div><div class="bubble"><span id="peek-text"></span><button type="button" class="px" aria-label="Hide">×</button></div></div>
 <a class="fab" id="fab" href="https://wa.me/923465689094?text=Assalam%20o%20Alaikum%2C%20SK%20Kennel%20Club.%20I%27d%20like%20to%20know%20about%20your%20Cane%20Corso%20puppies." target="_blank" rel="noopener" aria-label="Chat with SK Kennel Club on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4h15A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5H11l-5.2 4.1V18H4.5A2.5 2.5 0 0 1 2 15.5v-9A2.5 2.5 0 0 1 4.5 4z" fill="#fff"/><g fill="#c8402c"><ellipse cx="12" cy="13.2" rx="2.6" ry="2.1"/><circle cx="8.6" cy="10.3" r="1.15"/><circle cx="10.8" cy="8.5" r="1.2"/><circle cx="13.2" cy="8.5" r="1.2"/><circle cx="15.4" cy="10.3" r="1.15"/></g></svg><span>WhatsApp</span></a>
 
 <script>
 {
 const WHATSAPP = '923465689094';
+const SHEET_URL = ''; // Google Sheet web app for feedback answers; see tools/google-sheet.gs. Empty: answers go to WhatsApp
+window.SK_CONF = {WHATSAPP, SHEET_URL};
 const ph = (label, light) => `<div class="photo"${light?' style="background:linear-gradient(160deg,#d9d0c3,#b9ae9f)"':''}><svg viewBox="0 0 100 80" width="42%" aria-hidden="true"><path d="M20 62C18 42 30 22 50 20c14-1 26 8 28 22 6 3 10 9 10 15 0 9-8 13-16 12-8 7-30 8-40 1-6-2-10-5-12-8z" fill="${light?'#8f8477':'#4a413a'}"/><path d="M30 26c0-10 5-16 10-17 0 8-2 15-5 20z" fill="${light?'#7c7166':'#3c342e'}"/></svg><span class="tag">${label}</span></div>`;
 const parents = [
  {name:'Tyson', img:'images/tyson.jpg', pos:'40% 45%', alt:'Tyson, our blue Cane Corso sire, looking out from the balcony', role:'Sire · Male', origin:'Imported from Russia', reg:'Registered with the Kennel Club of Pakistan', col:'Blue (grey)'},
@@ -465,12 +546,12 @@ const parents = [
 ];
 document.getElementById('parents').innerHTML = parents.map((p,i)=>`<article class="parent rv ${i%2?'rv-r':'rv-l'}">${p.img?`<div class="photo"><img src="${p.img}" alt="${p.alt}" style="object-position:${p.pos||'50% 45%'}" loading="lazy" width="900" height="1200"></div>`:ph(p.name+' · revealing soon',true)}<div class="body"><h3>${p.name}</h3><div class="role">${p.role}</div><dl><dt>Origin</dt><dd>${p.origin}</dd><dt>Papers</dt><dd>${p.reg}</dd><dt>Colour</dt><dd>${p.col}</dd><dt>Date of birth</dt><dd class="blank">to be added</dd><dt>Health tests</dt><dd class="blank">to be added</dd></dl></div></article>`).join('');
 const pups = [
- {n:'Denim',s:'Female',c:'Blue',img:'images/denim.jpg',alt:'Denim, a blue female Cane Corso puppy with grey eyes',note:'The best female we have ever seen. Blue coat, grey eyes and a chest mark like no other. Look closely: there is a silence before the thunder in her eyes. With Ronny she makes a rare matched blue pair.'},{n:'Nova',s:'Female',c:'Blue',img:'images/nova.jpg',alt:'Nova, a blue female Cane Corso puppy with soft blue eyes',note:'Smallest at birth, quickest of the litter now. We gave her extra care from day one and she has grown into the most active, alert pup we have. Bright, full of spirit, with the sweetest eyes.'},{n:'Blacky',s:'Female',c:'Black',img:'images/blacky.jpg',alt:'Blacky, the only black female Cane Corso puppy in the litter',note:'The only black in the litter, with one-of-a-kind bone structure. A rare colour and a rare frame: a pup like her does not come twice.'},
- {n:'Ronny',s:'Male',c:'Blue',img:'images/ronny.jpg',alt:'Ronny, a blue Cane Corso puppy with blue eyes',pick:true,note:'Pick of the litter. Blue coat, striking blue eyes and the presence to match. Paired with Denim (blue, grey-eyed) the two make a rare matched pair.'},{n:'Devil',s:'Male',c:'Blue',img:'images/devil.jpg',alt:'Devil, a dark blue male Cane Corso puppy with a broad, chunky face',note:'The darkest coat and the chunkiest build in the litter. A born nawab: he sleeps belly-up, on top of his siblings, or on the MacBook.'}
+ {n:'Denim',reel:'videos/denim.mp4',s:'Female',c:'Blue',img:'images/denim.jpg',alt:'Denim, a blue female Cane Corso puppy with grey eyes',note:'The best female we have ever seen. Blue coat, grey eyes and a chest mark like no other. Look closely: there is a silence before the thunder in her eyes. With Ronny she makes a rare matched blue pair.'},{n:'Nova',reel:'videos/nova.mp4',s:'Female',c:'Blue',img:'images/nova.jpg',alt:'Nova, a blue female Cane Corso puppy with soft blue eyes',note:'Smallest at birth, quickest of the litter now. We gave her extra care from day one and she has grown into the most active, alert pup we have. Bright, full of spirit, with the sweetest eyes.'},{n:'Blacky',reel:'videos/blacky.mp4',s:'Female',c:'Black',img:'images/blacky.jpg',alt:'Blacky, the only black female Cane Corso puppy in the litter',note:'The only black in the litter, with one-of-a-kind bone structure. A rare colour and a rare frame: a pup like her does not come twice.'},
+ {n:'Ronny',reel:'videos/ronny.mp4',s:'Male',c:'Blue',img:'images/ronny.jpg',alt:'Ronny, a blue Cane Corso puppy with blue eyes',pick:true,note:'Pick of the litter. Blue coat, striking blue eyes and the presence to match. Paired with Denim (blue, grey-eyed) the two make a rare matched pair.'},{n:'Devil',reel:'videos/devil.mp4',s:'Male',c:'Blue',img:'images/devil.jpg',alt:'Devil, a dark blue male Cane Corso puppy with a broad, chunky face',note:'The darkest coat and the chunkiest build in the litter. A born nawab: he sleeps belly-up, on top of his siblings, or on the MacBook.'}
 ].map(p=>({st:'Available',...p}));
 window.SK_PUPS = pups;
 const grid = document.getElementById('pups');
-const draw = f => { grid.innerHTML = pups.filter(p=>f==='all'||p.s===f).map((p,i)=>`<article class="pup rv${p.st!=='Available'?' dim':''}" style="--d:${i*90}ms">${p.img?`<div class="photo"><img src="${p.img}" alt="${p.alt}" loading="lazy" width="900" height="1200">${p.pick?'<span class="tag pick">★ Pick of the litter</span>':''}</div>`:ph('Revealing soon')}<div class="body"><span class="status${p.st==='Reserved'?' res':p.st==='Sold'?' sold':' av'}">${p.st}</span><h3>${p.n}</h3><div class="meta">${p.c} ${p.s.toLowerCase()} · Tyson × Venom</div>${p.note?`<p class="note">${p.note}</p>`:''}<a class="btn" href="#contact" data-pup="${p.n}" data-sex="${p.s}">Ask about ${p.n}</a></div></article>`).join(''); };
+const draw = f => { grid.innerHTML = pups.filter(p=>f==='all'||p.s===f).map((p,i)=>`<article class="pup rv${p.st!=='Available'?' dim':''}" style="--d:${i*90}ms">${p.img?`<div class="photo"><img src="${p.img}" alt="${p.alt}" loading="lazy" width="900" height="1200">${p.pick?'<span class="tag pick">★ Pick of the litter</span>':''}${p.reel?`<button class="play" type="button" data-reel="${p.reel}" data-name="${p.n}" aria-label="Watch ${p.n}'s reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Reel</button>`:''}</div>`:ph('Revealing soon')}<div class="body"><span class="status${p.st==='Reserved'?' res':p.st==='Sold'?' sold':' av'}">${p.st}</span><h3>${p.n}</h3><div class="meta">${p.c} ${p.s.toLowerCase()} · Tyson × Venom</div>${p.note?`<p class="note">${p.note}</p>`:''}<a class="btn" href="#contact" data-pup="${p.n}" data-sex="${p.s}">Ask about ${p.n}</a></div></article>`).join(''); };
 draw('all');
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f);}));
 grid.addEventListener('click',e=>{const a=e.target.closest('[data-pup]');if(!a)return;const s=a.dataset.sex||(a.dataset.pup.includes('Male')&&!a.dataset.pup.includes('Female')?'Male':'Female');document.getElementById('want').value=s;document.getElementById('note').value=`I'm interested in ${a.dataset.pup}. `;});
@@ -589,6 +670,105 @@ if (window.pupSVG) {
   const po = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; po.disconnect(); try { sessionStorage.setItem('skkc-peek', '1'); } catch (e) {} peek.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => peek.classList.add('show'))); timer = setTimeout(hide, 7000); }, {threshold: 0, rootMargin: '0px 0px -35% 0px'});
   po.observe(pupGrid);
  }
+}
+}
+</script>
+<script>
+// Feedback tab and box, the "How did you hear about us?" card, and puppy reels.
+// Answers go to the Google Sheet when SHEET_URL is set, otherwise to WhatsApp. The site saves no names or numbers.
+{
+const conf = window.SK_CONF || {}, WA = conf.WHATSAPP, SHEET = conf.SHEET_URL;
+const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const keep = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }};
+const send = data => SHEET ? fetch(SHEET, {method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(data)}) : Promise.reject(new Error('No sheet'));
+const openWA = text => { const a = document.createElement('a'); a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); };
+const onReady = fn => root.classList.contains('ready') ? fn() : new MutationObserver((m, o) => { if (root.classList.contains('ready')) { o.disconnect(); fn(); } }).observe(root, {attributes: true, attributeFilter: ['class']});
+const PAW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.6c-3 0-5.4-1.7-5.4-3.9 0-2.6 2.6-5.2 5.4-5.2s5.4 2.6 5.4 5.2c0 2.2-2.4 3.9-5.4 3.9z"/><ellipse cx="5.2" cy="10.4" rx="2.1" ry="2.6"/><ellipse cx="9.3" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="14.7" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="18.8" cy="10.4" rx="2.1" ry="2.6"/></svg>';
+const src = document.getElementById('src'), contact = document.getElementById('contact');
+let atContact = false, syncTab = () => {};
+if (contact && 'IntersectionObserver' in window) new IntersectionObserver(es => { atContact = es[0].isIntersecting; syncTab(); }, {threshold: .2}).observe(contact);
+
+// How did you hear about us: asked once per phone, remembered there, filled into the enquiry form,
+// and sent once to the Google Sheet (if set)
+const SRC = 'skkc-src';
+const known = () => { const v = keep.get(SRC); return v && v !== 'skip' ? v : ''; };
+const sendOnce = v => { if (!SHEET || keep.get('skkc-src-sent')) return; keep.set('skkc-src-sent', '1'); send({kind: 'source', source: v}).catch(() => {}); };
+if (src) {
+ if (!src.value && known()) src.value = known();
+ src.addEventListener('change', () => { if (src.value) keep.set(SRC, src.value); });
+ const enq = document.getElementById('enq'), msg = document.getElementById('msg');
+ if (enq && msg) enq.addEventListener('submit', () => { if (/Opening WhatsApp/.test(msg.textContent) && src.value) { keep.set(SRC, src.value); sendOnce(src.value); } });
+}
+const card = document.getElementById('srcq');
+let askedThisVisit = false; try { askedThisVisit = !!sessionStorage.getItem('skkc-srcq'); } catch (e) { askedThisVisit = true; }
+if (card && src && !keep.get(SRC) && !askedThisVisit) {
+ const chips = card.querySelector('.chips'), q = card.querySelector('p'), short = {'WhatsApp group or status': 'WhatsApp'};
+ chips.innerHTML = [...src.options].filter(o => o.value).map(o => `<button type="button" data-v="${o.value}">${short[o.value] || o.value}</button>`).join('');
+ if (window.pupSVG) card.querySelector('.m-q').innerHTML = pupSVG('head');
+ let gone = false, auto;
+ const hide = () => { gone = true; clearTimeout(auto); card.classList.add('off'); setTimeout(() => { card.hidden = true; }, calm ? 0 : 500); };
+ const busy = () => atContact || document.hidden || document.querySelector('dialog[open], .peek.show') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement ? document.activeElement.tagName : '');
+ const show = () => {
+  if (gone || keep.get(SRC)) return;
+  if (busy()) return void setTimeout(show, 4000);
+  try { sessionStorage.setItem('skkc-srcq', '1'); } catch (e) {}
+  card.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove('off')));
+  auto = setTimeout(hide, 30000);
+ };
+ card.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('x')) { keep.set(SRC, 'skip'); return hide(); }
+  const v = b.dataset.v; keep.set(SRC, v); if (!src.value) src.value = v; sendOnce(v);
+  chips.remove(); q.innerHTML = '<b>Thank you!</b> That helps us a lot.'; clearTimeout(auto); setTimeout(hide, 1800);
+ });
+ onReady(() => setTimeout(show, 20000));
+}
+
+// Feedback box: 1 to 5 paws, what could be better, name (optional)
+const tab = document.getElementById('fbtab'), fb = document.getElementById('fb');
+if (tab && fb && fb.showModal) {
+ const f = document.getElementById('fbf'), out = fb.querySelector('.fbmsg'), btn = f.querySelector('[type=submit]'), head = fb.querySelector('.m-fb');
+ f.querySelector('.pw').innerHTML = [1, 2, 3, 4, 5].map(n => `<input type="radio" name="r" id="fb-r${n}" value="${n}"><label for="fb-r${n}">${PAW}<span class="sr-only">${n} ${n > 1 ? 'paws' : 'paw'}</span></label>`).join('');
+ const paws = f.querySelectorAll('.pw label'), paint = n => paws.forEach((l, i) => l.classList.toggle('on', i < n));
+ f.addEventListener('change', e => { if (e.target.name === 'r') paint(+e.target.value); });
+ if (window.pupSVG) head.innerHTML = pupSVG('head');
+ let viaSheet = !!SHEET;
+ btn.textContent = viaSheet ? 'Send feedback' : 'Send on WhatsApp';
+ tab.hidden = false;
+ syncTab = () => tab.classList.toggle('show', root.classList.contains('ready') && !atContact);
+ onReady(syncTab);
+ tab.addEventListener('click', () => { out.textContent = ''; fb.showModal(); });
+ fb.addEventListener('click', e => { if (e.target === fb || e.target.closest('.x')) fb.close(); });
+ const hop = () => { head.classList.remove('go'); void head.offsetWidth; head.classList.add('go'); };
+ const clear = () => { f.reset(); paint(0); };
+ f.addEventListener('submit', e => {
+  e.preventDefault();
+  const r = (f.querySelector('[name=r]:checked') || {}).value || '', t = f.elements.t.value.trim(), n = f.elements.n.value.trim(), s = known();
+  if (!r && !t) { out.textContent = 'Choose some paws or write a line first.'; return; }
+  if (!viaSheet) {
+   if (!WA) { out.textContent = 'WhatsApp number not added yet.'; return; }
+   openWA(`Feedback for SK Kennel Club\nRating: ${r ? r + ' of 5 paws' : '-'}\nWhat could be better: ${t || '-'}${n ? '\nName: ' + n : ''}${s ? '\nHeard about us: ' + s : ''}`);
+   out.textContent = 'Opening WhatsApp…'; hop(); clear(); return;
+  }
+  btn.disabled = true; out.textContent = 'Sending…';
+  send({kind: 'feedback', rating: r, text: t, name: n, source: s})
+   .then(() => { out.textContent = 'Thank you! We read every message.'; hop(); clear(); setTimeout(() => { if (fb.open) fb.close(); }, 2400); },
+         () => { viaSheet = false; btn.textContent = 'Send on WhatsApp'; out.textContent = 'Could not send right now. Tap the button to send it on WhatsApp.'; })
+   .finally(() => { btn.disabled = false; });
+ });
+}
+
+// Puppy reels: the video loads only when its Reel button is tapped
+const rl = document.getElementById('rl');
+if (rl) {
+ const v = rl.querySelector('video'), cap = rl.querySelector('.cap');
+ document.addEventListener('click', e => {
+  const b = e.target.closest('.play[data-reel]'); if (!b) return;
+  if (!rl.showModal) { window.open(b.dataset.reel, '_blank', 'noopener'); return; }
+  v.src = b.dataset.reel; cap.textContent = b.dataset.name + ' · Tyson × Venom'; rl.showModal(); v.play().catch(() => {});
+ });
+ rl.addEventListener('click', e => { if (e.target === rl || e.target.closest('.x')) rl.close(); });
+ rl.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); });
 }
 }
 </script>
