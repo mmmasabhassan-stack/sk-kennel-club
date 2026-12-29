@@ -26,3 +26,5 @@ Every dog photo on the site gets the same treatment:
 - Splash screen once per visit (tap to skip), scroll animations, and a floating WhatsApp button. All inline CSS and JavaScript, no libraries.
 - Phones with "Reduce motion" turned on get no splash and no animations.
 - The enquiry form asks "How did you hear about us?" and adds the answer to the WhatsApp message.
+- **Puppy mascot:** a small cartoon puppy (an original drawing, blue coat, red collar). It sits beside the crest on the splash, peeks over the WhatsApp button, sleeps in the footer and hops when an enquiry is ready. It is drawn in code (`pupSVG` near the top of `index.html`), so it is easy to change.
+- Once per visit a bubble says how many puppies are still available (it counts the `st` values in the `pups` list), and hides after 7 seconds or with ×.

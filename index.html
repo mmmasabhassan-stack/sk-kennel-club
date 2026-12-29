@@ -7,6 +7,33 @@
 <title>SK Kennel Club</title>
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');var show=false;try{show=!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('skkc-splash');if(show)sessionStorage.setItem('skkc-splash','1')}catch(e){show=false}if(show){setTimeout(function(){d.classList.add('ready')},2400)}else{d.classList.add('nosplash','ready')}})();
+// Mascot: an original cartoon Cane Corso puppy, blue coat and red collar. mode: 'sit', 'head' or 'sleep'
+window.pupSVG = function (mode) {
+  const head = `
+  <g class="ear ear-l"><path d="M37 22C26 21 17 31 19 44c1 7 8 8 12 2 3-8 5-15 10-20z" fill="#5d636b"/></g>
+  <g class="ear ear-r"><path d="M83 22c11-1 20 9 18 22-1 7-8 8-12 2-3-8-5-15-10-20z" fill="#5d636b"/></g>
+  <path d="M31 41c0-19 13-29 29-29s29 10 29 29c0 15-10 26-29 26S31 56 31 41z" fill="#8b9199"/>
+  <path d="M51 23q9-4 18 0M53 28.5q7-3 14 0" stroke="#717780" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="46.5" cy="31" rx="3.4" ry="1.7" fill="#717780"/><ellipse cx="73.5" cy="31" rx="3.4" ry="1.7" fill="#717780"/>
+  <g class="eyes"><circle cx="47.5" cy="38.5" r="5.4" fill="#1b1815"/><circle cx="72.5" cy="38.5" r="5.4" fill="#1b1815"/><circle cx="49.3" cy="36.6" r="1.8" fill="#fff"/><circle cx="74.3" cy="36.6" r="1.8" fill="#fff"/></g>
+  <g class="shut"><path d="M42.5 39.5q5 3.5 10 0M67.5 39.5q5 3.5 10 0" stroke="#1b1815" stroke-width="2.3" fill="none" stroke-linecap="round"/></g>
+  <path d="M43 50c0-7 8-10 17-10s17 3 17 10c0 9-8 15-17 15s-17-6-17-15z" fill="#5a6068"/>
+  <path d="M53.5 45.5c0-3 13-3 13 0 0 3.8-3.6 6-6.5 6s-6.5-2.2-6.5-6z" fill="#1b1815"/>
+  <ellipse cx="57.6" cy="44.6" rx="2" ry="1" fill="#fff" opacity=".55"/>
+  <path d="M60 51.5v3.5M60 55q-4.6 4-9.4 1M60 55q4.6 4 9.4 1" stroke="#1b1815" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path class="tongue" d="M57.2 57.5q2.8 6.5 5.6 0z" fill="#e0787a"/>`;
+  if (mode === 'head') return `<svg viewBox="14 8 92 62" aria-hidden="true">${head}</svg>`;
+  const body = `
+  <g class="tail"><path d="M84 96c13-1 19-11 17-25" stroke="#727881" stroke-width="7.5" fill="none" stroke-linecap="round"/></g>
+  <path d="M33 114c-4-25 7-48 27-48s31 23 27 48z" fill="#80868e"/>
+  <path d="M53.5 79c1.5 7 11.5 7 13 0-1 12-12 12-13 0z" fill="#ece6dc"/>
+  <rect x="43.5" y="88" width="11.5" height="25" rx="5.75" fill="#8b9199"/><rect x="65" y="88" width="11.5" height="25" rx="5.75" fill="#8b9199"/>
+  <ellipse cx="49.2" cy="112.6" rx="8" ry="4.8" fill="#8b9199"/><ellipse cx="70.8" cy="112.6" rx="8" ry="4.8" fill="#8b9199"/>
+  <path d="M46.6 110.5v3.6M51.8 110.5v3.6M68.2 110.5v3.6M73.4 110.5v3.6" stroke="#6c727a" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M41 66.5c11 7 27 7 38 0l1.2 5.4c-12 8.2-28.4 8.2-40.4 0z" fill="#c8402c"/>
+  <circle cx="60" cy="77.5" r="3.6" fill="#d9a441"/><circle cx="60" cy="77.5" r="1.3" fill="#a9772a"/>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true" class="pup-${mode}">${body}<g class="pup-head">${head}</g></svg>`;
+};
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
@@ -90,7 +117,7 @@ img{max-width:100%}
 .fab{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:8px;height:54px;padding:0 18px 0 14px;border-radius:30px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.35);transform-origin:70% 100%}
 .fab svg{width:26px;height:26px;flex:none}
 .fab:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
-@media(max-width:600px){.fab{width:56px;height:56px;padding:0;justify-content:center}.fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(max-width:600px){.fab{width:56px;height:56px;padding:0;justify-content:center}.fab span:not(.mascot){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 html.js .fab{opacity:0;pointer-events:none;transition:opacity .35s ease}
 html.js .fab.show{opacity:1;pointer-events:auto}
 
@@ -133,18 +160,64 @@ html.js .fab.show{opacity:1;pointer-events:auto}
  #lb[open]{animation:lbIn .25s ease}
  html.js .fab.show{animation:wag 8s ease-in-out 3s infinite}
 }
+
+/* ---------- Mascot, phase 2 ---------- */
+.mascot svg{display:block;width:100%;height:auto;overflow:visible}
+.mascot .shut{display:none}
+.mascot.sleep .eyes,.mascot.sleep .tongue{display:none}.mascot.sleep .shut{display:inline}
+.mascot .tail{transform-box:fill-box;transform-origin:0% 100%}
+.mascot .eyes{transform-box:fill-box;transform-origin:center}
+.mascot .ear-l{transform-box:fill-box;transform-origin:85% 12%}
+.mascot .pup-head{transform-box:fill-box;transform-origin:50% 100%}
+#splash .crestwrap{position:relative}
+#splash .m-splash{position:absolute;left:100%;bottom:-8px;width:74px;margin-left:2px;opacity:0;transform:translateY(10px) scale(.85);animation:rise .5s cubic-bezier(.3,1.5,.5,1) 1.15s forwards}
+.fab{overflow:visible}
+.m-fab{position:absolute;left:12px;top:-25px;width:40px;pointer-events:none}
+@media(max-width:600px){.m-fab{left:8px}}
+.peek{position:fixed;left:12px;bottom:0;z-index:19;display:flex;align-items:flex-end;gap:4px;pointer-events:none;transform:translateY(110%);transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
+.peek.show{transform:translateY(16%)}
+.peek .m-peek{width:92px}
+.peek .bubble{pointer-events:auto;position:relative;margin-bottom:64px;background:var(--bone);color:#1b1815;font-weight:700;font-size:14px;line-height:1.35;padding:9px 32px 9px 13px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.35);max-width:230px}
+.peek .bubble::before{content:"";position:absolute;left:-7px;bottom:12px;border:7px solid transparent;border-right-color:var(--bone);border-left:0}
+.peek .px{position:absolute;top:2px;right:3px;width:28px;height:28px;border:0;background:transparent;color:#5b5248;font:700 18px/1 Archivo,sans-serif;cursor:pointer}
+@media(max-width:480px){.peek .m-peek{width:76px}.peek .bubble{font-size:13px;margin-bottom:54px}}
+form{position:relative}
+.m-form{position:absolute;right:4px;bottom:-8px;width:46px;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.m-form.go{opacity:1}
+footer .wrap{align-items:center}
+.frt{display:flex;align-items:center;gap:14px}
+.m-foot{position:relative;width:52px}
+.m-foot .zz{position:absolute;right:-8px;top:-4px;font:700 12px Archivo,sans-serif;color:var(--mut);opacity:0}
+@keyframes tailwag{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes earL{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-10deg)}94%{transform:rotate(4deg)}}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(1.2px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}55%{transform:translateY(0)}72%{transform:translateY(-6px)}}
+@keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.7)}20%{opacity:1}100%{opacity:0;transform:translate(10px,-22px) scale(1.15)}}
+@media (prefers-reduced-motion:no-preference){
+ .mascot .tail{animation:tailwag .9s ease-in-out infinite alternate}
+ .mascot .eyes{animation:blink 4.6s infinite}
+ .mascot .ear-l{animation:earL 6s ease-in-out infinite}
+ .mascot.sleep .tail{animation:none}
+ .mascot.sleep .pup-head{animation:breathe 3.2s ease-in-out infinite}
+ .m-form.go{animation:hop 1.1s ease 2}
+ .m-foot .zz{animation:zz 3s ease-in infinite}
+ .m-foot .zz:nth-of-type(2){animation-delay:1s}
+ .m-foot .zz:nth-of-type(3){animation-delay:2s}
+}
 </style>
 </head>
 <body>
 <div id="splash" aria-hidden="true">
  <svg class="paw" viewBox="0 0 24 24" style="left:12%;top:88%;--r:42deg;animation-delay:0.0s"><path d="M12 21.6c-3 0-5.4-1.7-5.4-3.9 0-2.6 2.6-5.2 5.4-5.2s5.4 2.6 5.4 5.2c0 2.2-2.4 3.9-5.4 3.9z"/><ellipse cx="5.2" cy="10.4" rx="2.1" ry="2.6"/><ellipse cx="9.3" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="14.7" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="18.8" cy="10.4" rx="2.1" ry="2.6"/></svg><svg class="paw" viewBox="0 0 24 24" style="left:19.5%;top:82%;--r:42deg;animation-delay:0.15s"><path d="M12 21.6c-3 0-5.4-1.7-5.4-3.9 0-2.6 2.6-5.2 5.4-5.2s5.4 2.6 5.4 5.2c0 2.2-2.4 3.9-5.4 3.9z"/><ellipse cx="5.2" cy="10.4" rx="2.1" ry="2.6"/><ellipse cx="9.3" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="14.7" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="18.8" cy="10.4" rx="2.1" ry="2.6"/></svg><svg class="paw" viewBox="0 0 24 24" style="left:23%;top:72.5%;--r:42deg;animation-delay:0.3s"><path d="M12 21.6c-3 0-5.4-1.7-5.4-3.9 0-2.6 2.6-5.2 5.4-5.2s5.4 2.6 5.4 5.2c0 2.2-2.4 3.9-5.4 3.9z"/><ellipse cx="5.2" cy="10.4" rx="2.1" ry="2.6"/><ellipse cx="9.3" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="14.7" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="18.8" cy="10.4" rx="2.1" ry="2.6"/></svg><svg class="paw" viewBox="0 0 24 24" style="left:30.5%;top:66.5%;--r:42deg;animation-delay:0.45s"><path d="M12 21.6c-3 0-5.4-1.7-5.4-3.9 0-2.6 2.6-5.2 5.4-5.2s5.4 2.6 5.4 5.2c0 2.2-2.4 3.9-5.4 3.9z"/><ellipse cx="5.2" cy="10.4" rx="2.1" ry="2.6"/><ellipse cx="9.3" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="14.7" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="18.8" cy="10.4" rx="2.1" ry="2.6"/></svg><svg class="paw" viewBox="0 0 24 24" style="left:34%;top:57%;--r:42deg;animation-delay:0.6s"><path d="M12 21.6c-3 0-5.4-1.7-5.4-3.9 0-2.6 2.6-5.2 5.4-5.2s5.4 2.6 5.4 5.2c0 2.2-2.4 3.9-5.4 3.9z"/><ellipse cx="5.2" cy="10.4" rx="2.1" ry="2.6"/><ellipse cx="9.3" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="14.7" cy="6.6" rx="2.2" ry="2.8"/><ellipse cx="18.8" cy="10.4" rx="2.1" ry="2.6"/></svg>
  <div class="in">
-  <svg class="crest" viewBox="0 0 40 40"><path class="shield" pathLength="100" d="M20 2 36 8v12c0 10-7 16-16 18C11 36 4 30 4 20V8z"/><text class="sk" x="20" y="26" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">SK</text></svg>
+  <div class="crestwrap"><svg class="crest" viewBox="0 0 40 40"><path class="shield" pathLength="100" d="M20 2 36 8v12c0 10-7 16-16 18C11 36 4 30 4 20V8z"/><text class="sk" x="20" y="26" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="14" fill="#fff">SK</text></svg><div class="mascot m-splash"></div></div>
   <div class="name">SK Kennel Club</div>
   <div class="bar"></div>
   <div class="sub">Cane Corso · Islamabad</div>
  </div>
 </div>
+<script>(function(){var m=document.querySelector('#splash .m-splash');if(m&&window.pupSVG)m.innerHTML=pupSVG('sit')})();</script>
 
 <style>
 nav{position:sticky;top:0;z-index:9;background:rgba(27,24,21,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
@@ -379,6 +452,7 @@ footer b{color:var(--bone)}
 </footer>
 
 <dialog id="lb" aria-label="Photo"><img alt=""><p class="cap"></p><button class="x" type="button" aria-label="Close photo">×</button></dialog>
+<div class="peek" id="peek" hidden><div class="mascot m-peek"></div><div class="bubble"><span id="peek-text"></span><button type="button" class="px" aria-label="Hide">×</button></div></div>
 <a class="fab" id="fab" href="https://wa.me/923465689094?text=Assalam%20o%20Alaikum%2C%20SK%20Kennel%20Club.%20I%27d%20like%20to%20know%20about%20your%20Cane%20Corso%20puppies." target="_blank" rel="noopener" aria-label="Chat with SK Kennel Club on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4h15A2.5 2.5 0 0 1 22 6.5v9a2.5 2.5 0 0 1-2.5 2.5H11l-5.2 4.1V18H4.5A2.5 2.5 0 0 1 2 15.5v-9A2.5 2.5 0 0 1 4.5 4z" fill="#fff"/><g fill="#c8402c"><ellipse cx="12" cy="13.2" rx="2.6" ry="2.1"/><circle cx="8.6" cy="10.3" r="1.15"/><circle cx="10.8" cy="8.5" r="1.2"/><circle cx="13.2" cy="8.5" r="1.2"/><circle cx="15.4" cy="10.3" r="1.15"/></g></svg><span>WhatsApp</span></a>
 
 <script>
@@ -393,7 +467,8 @@ document.getElementById('parents').innerHTML = parents.map((p,i)=>`<article clas
 const pups = [
  {n:'Denim',s:'Female',c:'Blue',img:'images/denim.jpg',alt:'Denim, a blue female Cane Corso puppy with grey eyes',note:'The best female we have ever seen. Blue coat, grey eyes and a chest mark like no other. Look closely: there is a silence before the thunder in her eyes. With Ronny she makes a rare matched blue pair.'},{n:'Nova',s:'Female',c:'Blue',img:'images/nova.jpg',alt:'Nova, a blue female Cane Corso puppy with soft blue eyes',note:'Smallest at birth, quickest of the litter now. We gave her extra care from day one and she has grown into the most active, alert pup we have. Bright, full of spirit, with the sweetest eyes.'},{n:'Blacky',s:'Female',c:'Black',img:'images/blacky.jpg',alt:'Blacky, the only black female Cane Corso puppy in the litter',note:'The only black in the litter, with one-of-a-kind bone structure. A rare colour and a rare frame: a pup like her does not come twice.'},
  {n:'Ronny',s:'Male',c:'Blue',img:'images/ronny.jpg',alt:'Ronny, a blue Cane Corso puppy with blue eyes',pick:true,note:'Pick of the litter. Blue coat, striking blue eyes and the presence to match. Paired with Denim (blue, grey-eyed) the two make a rare matched pair.'},{n:'Devil',s:'Male',c:'Blue',img:'images/devil.jpg',alt:'Devil, a dark blue male Cane Corso puppy with a broad, chunky face',note:'The darkest coat and the chunkiest build in the litter. A born nawab: he sleeps belly-up, on top of his siblings, or on the MacBook.'}
-].map(p=>({...p,st:'Available'}));
+].map(p=>({st:'Available',...p}));
+window.SK_PUPS = pups;
 const grid = document.getElementById('pups');
 const draw = f => { grid.innerHTML = pups.filter(p=>f==='all'||p.s===f).map((p,i)=>`<article class="pup rv${p.st!=='Available'?' dim':''}" style="--d:${i*90}ms">${p.img?`<div class="photo"><img src="${p.img}" alt="${p.alt}" loading="lazy" width="900" height="1200">${p.pick?'<span class="tag pick">★ Pick of the litter</span>':''}</div>`:ph('Revealing soon')}<div class="body"><span class="status${p.st==='Reserved'?' res':p.st==='Sold'?' sold':' av'}">${p.st}</span><h3>${p.n}</h3><div class="meta">${p.c} ${p.s.toLowerCase()} · Tyson × Venom</div>${p.note?`<p class="note">${p.note}</p>`:''}<a class="btn" href="#contact" data-pup="${p.n}" data-sex="${p.s}">Ask about ${p.n}</a></div></article>`).join(''); };
 draw('all');
@@ -490,6 +565,31 @@ let ready = false, atContact = false;
 const sync = () => fab && fab.classList.toggle('show', ready && !atContact);
 if (fab && contact && 'IntersectionObserver' in window) new IntersectionObserver(es => { atContact = es[0].isIntersecting; sync(); }, {threshold: .2}).observe(contact);
 whenReady(() => { ready = true; sync(); if (!calm) setTimeout(countUp, 700); });
+
+// Mascot: peeks over the WhatsApp button, sleeps in the footer, hops when a message is ready,
+// and pops up once per visit with the litter news
+if (window.pupSVG) {
+ if (fab) { const h = document.createElement('span'); h.className = 'mascot m-fab'; h.innerHTML = pupSVG('head'); fab.prepend(h); }
+ const fw = document.querySelector('footer .wrap');
+ if (fw) { const f = document.createElement('div'); f.className = 'mascot sleep m-foot'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = pupSVG('sleep') + '<span class="zz">z</span><span class="zz">z</span><span class="zz">z</span>'; const right = fw.lastElementChild, box = document.createElement('div'); box.className = 'frt'; right.before(box); box.append(right, f); }
+ const form = document.getElementById('enq'), msg = document.getElementById('msg');
+ if (form && msg) {
+  const j = document.createElement('div'); j.className = 'mascot m-form'; j.innerHTML = pupSVG('sit'); form.append(j);
+  let t; form.addEventListener('submit', () => { if (!/Opening WhatsApp/.test(msg.textContent)) return; j.classList.remove('go'); void j.offsetWidth; j.classList.add('go'); clearTimeout(t); t = setTimeout(() => j.classList.remove('go'), 2800); });
+ }
+ const peek = document.getElementById('peek'), pupGrid = document.getElementById('pups');
+ let seen = false; try { seen = !!sessionStorage.getItem('skkc-peek'); } catch (e) { seen = true; }
+ if (peek && pupGrid && !seen && 'IntersectionObserver' in window) {
+  peek.querySelector('.m-peek').innerHTML = pupSVG('sit');
+  const list = window.SK_PUPS || [], total = list.length, avail = list.filter(p => p.st === 'Available').length;
+  document.getElementById('peek-text').textContent = !total ? 'Meet our Cane Corsos!' : avail === total ? `${total} puppies, all available!` : avail ? `${avail} of ${total} still available!` : 'All reserved! Ask about the next litter.';
+  let timer;
+  const hide = () => { clearTimeout(timer); peek.classList.remove('show'); setTimeout(() => { peek.hidden = true; }, 600); };
+  peek.querySelector('.px').addEventListener('click', hide);
+  const po = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; po.disconnect(); try { sessionStorage.setItem('skkc-peek', '1'); } catch (e) {} peek.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => peek.classList.add('show'))); timer = setTimeout(hide, 7000); }, {threshold: 0, rootMargin: '0px 0px -35% 0px'});
+  po.observe(pupGrid);
+ }
+}
 }
 </script>
 </body>
