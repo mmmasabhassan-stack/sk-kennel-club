@@ -8,11 +8,13 @@ Sire: Tyson (imported from Russia) · Dam: Venom (imported from Italy)
 - `index.html` — the whole website in one file (HTML, CSS and JavaScript).
 - `videos/` — small 720p copies of the puppy reels for the site (about 2.5 MB each). The full-size reels for ads stay in `ads/reels/`.
 - `tools/google-sheet.gs` — optional Google Sheet script that collects the feedback answers (see Feedback below).
+- `blog/` — the guides: one page per guide, and `blog.css` for their look.
 
 ## Updating
 - **Puppies:** edit the `pups` list in the script near the bottom of `index.html`. Set `st` to `Available`, `Reserved` or `Sold`.
 - **WhatsApp:** change `WHATSAPP` (international format, no `+`).
 - **Reels:** each puppy in the `pups` list has `reel`, a file in `videos/`. Remove it to hide that puppy's Reel button. To make a 720p copy of a new reel: `ffmpeg -i "ads/reels/Name reel.mp4" -vf scale=720:-2 -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p -movflags +faststart -an videos/name.mp4`
+- **Guides (blog):** each guide is a page in `blog/`. To add one, copy a guide page, change its title, text and photo, and add a card for it under "From the kennel" in `index.html`. The guides have the WhatsApp number in their "Ask on WhatsApp" button too, so change it there as well if it ever changes.
 - **Photos:** add images to an `images/` folder and replace the placeholder blocks.
 
 ## Hosting
